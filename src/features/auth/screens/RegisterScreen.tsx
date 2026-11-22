@@ -48,113 +48,113 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.formShell}>
-      <View style={styles.header}>
-        <Text variant="display" weight="bold">
-          {t('auth.register.title')}
-        </Text>
-        <Spacer size="xs" />
-        <Text variant="body" tone="textSecondary">
-          {t('auth.register.subtitle')}
-        </Text>
-      </View>
-
-      <Card variant="elevated" style={styles.card}>
-        {errorMessage && (
-          <View style={styles.errorBanner}>
-            <Text variant="caption" tone="error">
-              {errorMessage}
-            </Text>
-          </View>
-        )}
-
-        <Controller
-          control={control}
-          name="name"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              label={t('auth.register.name')}
-              placeholder={t('auth.register.namePlaceholder')}
-              autoCapitalize="words"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              error={errors.name?.message}
-            />
-          )}
-        />
-
-        <Controller
-          control={control}
-          name="email"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              label={t('auth.register.email')}
-              placeholder={t('auth.register.emailPlaceholder')}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              error={errors.email?.message}
-            />
-          )}
-        />
-
-        <Controller
-          control={control}
-          name="password"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              label={t('auth.register.password')}
-              placeholder={t('auth.register.passwordPlaceholder')}
-              secureTextEntry
-              autoCapitalize="none"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              error={errors.password?.message}
-            />
-          )}
-        />
-
-        <Controller
-          control={control}
-          name="confirmPassword"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              label={t('auth.register.confirmPassword')}
-              placeholder={t('auth.register.confirmPasswordPlaceholder')}
-              secureTextEntry
-              autoCapitalize="none"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              error={errors.confirmPassword?.message}
-            />
-          )}
-        />
-
-        <Spacer size="md" />
-
-        <Button
-          title={t('auth.register.submitButton')}
-          onPress={() => {
-            handleSubmit(onSubmit)();
-          }}
-          isLoading={isSubmitting}
-        />
-      </Card>
-
-      <Spacer size="lg" />
-
-      <View style={styles.footer}>
-        <Text variant="body">{t('auth.register.alreadyHaveAccount')} </Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-          <Text variant="body" weight="bold" tone="primary">
-            {t('auth.register.signInLink')}
+        <View style={styles.header}>
+          <Text variant="display" weight="bold">
+            {t('auth.register.title')}
           </Text>
-        </TouchableOpacity>
-      </View>
+          <Spacer size="xs" />
+          <Text variant="body" tone="textSecondary">
+            {t('auth.register.subtitle')}
+          </Text>
+        </View>
+
+        <Card variant="elevated" style={styles.card}>
+          {errorMessage && (
+            <View style={styles.errorBanner}>
+              <Text variant="caption" tone="error">
+                {errorMessage}
+              </Text>
+            </View>
+          )}
+
+          <Controller
+            control={control}
+            name="name"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                label={t('auth.register.name')}
+                placeholder={t('auth.register.namePlaceholder')}
+                autoCapitalize="words"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.name?.message}
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="email"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                label={t('auth.register.email')}
+                placeholder={t('auth.register.emailPlaceholder')}
+                autoCapitalize="none"
+                keyboardType="email-address"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.email?.message}
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="password"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                label={t('auth.register.password')}
+                placeholder={t('auth.register.passwordPlaceholder')}
+                secureTextEntry
+                autoCapitalize="none"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.password?.message}
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="confirmPassword"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                label={t('auth.register.confirmPassword')}
+                placeholder={t('auth.register.confirmPasswordPlaceholder')}
+                secureTextEntry
+                autoCapitalize="none"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.confirmPassword?.message}
+              />
+            )}
+          />
+
+          <Spacer size="md" />
+
+          <Button
+            title={t('auth.register.submitButton')}
+            onPress={() => {
+              handleSubmit(onSubmit)();
+            }}
+            isLoading={isSubmitting}
+          />
+        </Card>
+
+        <Spacer size="lg" />
+
+        <View style={styles.footer}>
+          <Text variant="body">{t('auth.register.alreadyHaveAccount')} </Text>
+          <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+            <Text variant="body" weight="bold" tone="primary">
+              {t('auth.register.signInLink')}
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </ScrollView>
   );

@@ -4,12 +4,12 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
   ScrollView,
-  Image,
   ActivityIndicator,
   TouchableOpacity,
 } from 'react-native';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import Animated from 'react-native-reanimated';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
 import { normalizeApiError } from '@api/errors';
@@ -77,10 +77,11 @@ export const ProductDetailScreen: React.FC<
         <View style={styles.mainRow}>
           <View style={styles.mediaColumn}>
             <Card variant="elevated" style={styles.imageCard}>
-              <Image
+              <Animated.Image
                 source={{ uri: imageUri }}
                 style={styles.image}
                 resizeMode="cover"
+                sharedTransitionTag={`photo-image-${productId}`}
               />
             </Card>
           </View>

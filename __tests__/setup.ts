@@ -28,8 +28,23 @@ jest.mock('react-native-keys', () => {
 import '../src/theme';
 import '../src/services/i18n';
 
+// Mock react-native-worklets
+jest.mock('react-native-worklets', () => {
+  return require('react-native-worklets/src/mock');
+});
+
 // Mock react-native-reanimated
 jest.mock('react-native-reanimated', () => {
+  try {
+    const {
+      ReanimatedModule,
+    } = require('react-native-reanimated/src/ReanimatedModule');
+    if (ReanimatedModule) {
+      ReanimatedModule.setCSSEventHandler = () => {};
+    }
+  } catch {
+    // ReanimatedModule might already be mocked or unavailable in environment
+  }
   const Reanimated = require('react-native-reanimated/mock');
   Reanimated.default.call = () => {};
   return Reanimated;

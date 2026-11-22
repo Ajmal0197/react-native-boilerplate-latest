@@ -1,7 +1,8 @@
 import type { PhotoItem } from '../types/home.types';
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import Animated from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
 
 import { Text, Spacer } from '@components/atoms';
@@ -26,10 +27,11 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({ item, onPress }) => {
       onTouchEnd={() => onPress?.(item)}
     >
       <View style={styles.contentRow}>
-        <Image
+        <Animated.Image
           source={{ uri: imageUri }}
           style={styles.thumbnail}
           resizeMode="cover"
+          sharedTransitionTag={`photo-image-${item.id}`}
         />
 
         <View style={styles.textContainer}>

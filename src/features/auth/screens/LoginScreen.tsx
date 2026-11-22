@@ -46,81 +46,81 @@ export const LoginScreen = ({ navigation }: AuthScreenProps<'Login'>) => {
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.formShell}>
-      <View style={styles.header}>
-        <Text variant="display" weight="bold">
-          {t('auth.login.title')}
-        </Text>
-        <Spacer size="xs" />
-        <Text variant="body" tone="textSecondary">
-          {t('auth.login.subtitle')}
-        </Text>
-      </View>
-
-      <Card variant="elevated" style={styles.card}>
-        {errorMessage && (
-          <View style={styles.errorBanner}>
-            <Text variant="caption" tone="error">
-              {errorMessage}
-            </Text>
-          </View>
-        )}
-
-        <Controller
-          control={control}
-          name="email"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              label={t('auth.login.email')}
-              placeholder={t('auth.login.emailPlaceholder')}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              autoComplete="email"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              error={errors.email?.message}
-            />
-          )}
-        />
-
-        <Controller
-          control={control}
-          name="password"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <Input
-              label={t('auth.login.password')}
-              placeholder={t('auth.login.passwordPlaceholder')}
-              secureTextEntry
-              autoCapitalize="none"
-              value={value}
-              onChangeText={onChange}
-              onBlur={onBlur}
-              error={errors.password?.message}
-            />
-          )}
-        />
-
-        <Spacer size="md" />
-
-        <Button
-          title={t('auth.login.submitButton')}
-          onPress={() => {
-            handleSubmit(onSubmit)();
-          }}
-          isLoading={isSubmitting}
-        />
-      </Card>
-
-      <Spacer size="lg" />
-
-      <View style={styles.footer}>
-        <Text variant="body">{t('auth.login.noAccount')} </Text>
-        <TouchableOpacity onPress={() => navigation.navigate('Register')}>
-          <Text variant="body" weight="bold" tone="primary">
-            {t('auth.login.signUpLink')}
+        <View style={styles.header}>
+          <Text variant="display" weight="bold">
+            {t('auth.login.title')}
           </Text>
-        </TouchableOpacity>
-      </View>
+          <Spacer size="xs" />
+          <Text variant="body" tone="textSecondary">
+            {t('auth.login.subtitle')}
+          </Text>
+        </View>
+
+        <Card variant="elevated" style={styles.card}>
+          {errorMessage && (
+            <View style={styles.errorBanner}>
+              <Text variant="caption" tone="error">
+                {errorMessage}
+              </Text>
+            </View>
+          )}
+
+          <Controller
+            control={control}
+            name="email"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                label={t('auth.login.email')}
+                placeholder={t('auth.login.emailPlaceholder')}
+                autoCapitalize="none"
+                keyboardType="email-address"
+                autoComplete="email"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.email?.message}
+              />
+            )}
+          />
+
+          <Controller
+            control={control}
+            name="password"
+            render={({ field: { onChange, onBlur, value } }) => (
+              <Input
+                label={t('auth.login.password')}
+                placeholder={t('auth.login.passwordPlaceholder')}
+                secureTextEntry
+                autoCapitalize="none"
+                value={value}
+                onChangeText={onChange}
+                onBlur={onBlur}
+                error={errors.password?.message}
+              />
+            )}
+          />
+
+          <Spacer size="md" />
+
+          <Button
+            title={t('auth.login.submitButton')}
+            onPress={() => {
+              handleSubmit(onSubmit)();
+            }}
+            isLoading={isSubmitting}
+          />
+        </Card>
+
+        <Spacer size="lg" />
+
+        <View style={styles.footer}>
+          <Text variant="body">{t('auth.login.noAccount')} </Text>
+          <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+            <Text variant="body" weight="bold" tone="primary">
+              {t('auth.login.signUpLink')}
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </ScrollView>
   );
