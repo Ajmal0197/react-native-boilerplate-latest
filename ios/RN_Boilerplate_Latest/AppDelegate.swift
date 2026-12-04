@@ -1,4 +1,5 @@
 import UIKit
+import OrientationDirector
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -7,5 +8,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     true
+  }
+
+  func application(
+    _ application: UIApplication,
+    supportedInterfaceOrientationsFor window: UIWindow?
+  ) -> UIInterfaceOrientationMask {
+    return SharedOrientationDirectorImpl.shared.supportedInterfaceOrientations
   }
 }

@@ -31,6 +31,11 @@ export type RootStackParamList = {
   LanguageSelect: undefined;
   ProductDetail: { productId: string; title: string };
   TabViewDemo: undefined;
+  MediaShowcase: undefined;
+  NetflixDemo: undefined;
+  ReelsDemo: undefined;
+  LiveStreamDemo: undefined;
+  FeatureToggleBoard: undefined;
 };
 
 /**

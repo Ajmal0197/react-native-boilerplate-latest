@@ -58,4 +58,55 @@ describe('notificationService', () => {
     expect(mockedNotifee.cancelNotification).toHaveBeenCalledWith('x');
     expect(mockedNotifee.cancelAllNotifications).toHaveBeenCalledTimes(1);
   });
+
+  it('displays download progress notification with live progress bar', async () => {
+    // In progress (<100) — must NOT pass sound: undefined on iOS
+    await notificationService.displayDownloadProgress('dl_1', 'Movie', 45);
+    const firstPayload = mockedNotifee.displayNotification.mock.calls[0][0];
+    expect(firstPayload.ios).toBeUndefined();
+    expect(mockedNotifee.displayNotification).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'dl_1',
+        title: 'Downloading Movie',
+        body: '45% downloaded',
+        android: expect.objectContaining({
+          ongoing: true,
+          progress: { max: 100, current: 45, indeterminate: false },
+        }),
+      }),
+    );
+
+    // Complete (100) — sets string sound: 'default' on iOS
+    await notificationService.displayDownloadProgress('dl_1', 'Movie', 100);
+    expect(mockedNotifee.displayNotification).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'dl_1',
+        title: 'Download Complete',
+        body: 'Movie is ready for offline playback',
+        ios: { sound: 'default' },
+        android: expect.objectContaining({
+          ongoing: false,
+        }),
+      }),
+    );
+  });
+
+  it('displays media playback notification for background audio', async () => {
+    await notificationService.displayMediaPlaybackNotification(
+      'media_1',
+      'Sintel Trailer',
+      'Blender Foundation',
+      true,
+    );
+    expect(mockedNotifee.displayNotification).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: 'media_1',
+        title: 'Sintel Trailer',
+        body: 'Blender Foundation',
+        android: expect.objectContaining({
+          ongoing: true,
+        }),
+      }),
+    );
+  });
 });

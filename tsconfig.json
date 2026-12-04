@@ -31,7 +31,9 @@
       "@appTypes": ["src/types/index.ts"],
       "@config/*": ["src/config/*"],
       "@config": ["src/config/index.ts"],
-      "@test-utils": ["__tests__/test-utils.tsx"]
+      "@test-utils": ["__tests__/test-utils.tsx"],
+      "react-native-video-toolkit": ["packages/react-native-video-toolkit/src/index.tsx"],
+      "react-native-video-toolkit/*": ["packages/react-native-video-toolkit/src/*"]
     },
     "strict": true,
     "noUnusedLocals": true,
@@ -40,6 +42,20 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*", "specs/**/*", "__tests__/**/*", "index.js"],
-  "exclude": ["**/node_modules", "**/Pods", "babel.config.js", "jest.config.js"]
+  "include": [
+    "src/**/*",
+    "specs/**/*",
+    "__tests__/**/*",
+    "index.js",
+    "packages/**/*"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/Pods",
+    "babel.config.js",
+    "jest.config.js",
+    "packages/*/lib",
+    "packages/*/babel.config.js",
+    "packages/*/jest.resolver.js"
+  ]
 }

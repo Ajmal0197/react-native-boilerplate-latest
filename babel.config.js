@@ -37,6 +37,7 @@ module.exports = function (api) {
           '@appTypes': './src/types',
           '@config': './src/config',
           '@test-utils': './__tests__/test-utils',
+          'react-native-video-toolkit': './packages/react-native-video-toolkit/src',
         },
       },
     ],

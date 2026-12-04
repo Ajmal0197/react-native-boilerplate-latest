@@ -1,3 +1,112 @@
+// Mock react-native-video
+jest.mock('react-native-video', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+
+  const createPlayer = (source?: any) => {
+    const listeners = new Map<string, Set<(...args: any[]) => void>>();
+    const player: any = {
+      source,
+      play: jest.fn(() => {
+        player.isPlaying = true;
+      }),
+      pause: jest.fn(() => {
+        player.isPlaying = false;
+      }),
+      seekTo: jest.fn((time: number) => {
+        player.currentTime = time;
+      }),
+      seekBy: jest.fn((delta: number) => {
+        player.currentTime += delta;
+      }),
+      preload: jest.fn().mockResolvedValue(undefined),
+      initialize: jest.fn().mockResolvedValue(undefined),
+      replaceSourceAsync: jest.fn().mockResolvedValue(undefined),
+      release: jest.fn(),
+      rate: 1.0,
+      volume: 1.0,
+      muted: false,
+      loop: false,
+      progressUpdateInterval: 250,
+      currentTime: 0,
+      duration: 100,
+      isPlaying: false,
+      status: 'idle',
+      ignoreSilentSwitchMode: 'ignore',
+      mixAudioMode: 'auto',
+      playInBackground: false,
+      playWhenInactive: false,
+      showNotificationControls: false,
+      disableAudioSessionManagement: false,
+      addEventListener: jest.fn(
+        (event: string, cb: (...args: any[]) => void) => {
+          let set = listeners.get(event);
+          if (!set) {
+            set = new Set();
+            listeners.set(event, set);
+          }
+          set.add(cb);
+          return { remove: () => set?.delete(cb) };
+        },
+      ),
+      clearAllEvents: jest.fn(() => listeners.clear()),
+      getAvailableAudioTracks: jest.fn(() => []),
+      selectAudioTrack: jest.fn(),
+      getAvailableVideoTracks: jest.fn(() => []),
+      selectVideoTrack: jest.fn(),
+      getAvailableTextTracks: jest.fn(() => []),
+      selectTextTrack: jest.fn(),
+      __emit: (event: string, ...args: any[]) => {
+        const set = listeners.get(event);
+        if (!set) return;
+        for (const cb of [...set]) cb(...args);
+      },
+    };
+    return player;
+  };
+
+  const useVideoPlayer = jest.fn((source, setup) => {
+    const key = JSON.stringify(source);
+    const ref = React.useRef(null) as {
+      current: { key: string; player: ReturnType<typeof createPlayer> } | null;
+    };
+    if (!ref.current || ref.current.key !== key) {
+      ref.current?.player.release();
+      const player = createPlayer(source);
+      if (typeof setup === 'function') {
+        setup(player);
+      }
+      ref.current = { key, player };
+    }
+    return ref.current.player;
+  });
+
+  const VideoView = React.forwardRef((props: any, ref: any) => {
+    React.useImperativeHandle(ref, () => ({
+      enterFullscreen: jest.fn(),
+      exitFullscreen: jest.fn(),
+      enterPictureInPicture: jest.fn(),
+      exitPictureInPicture: jest.fn(),
+      canEnterPictureInPicture: jest.fn(() => false),
+      addEventListener: jest.fn(() => ({ remove: jest.fn() })),
+    }));
+    return React.createElement(View, {
+      ...props,
+      testID: props.testID ?? 'mock-video-view',
+    });
+  });
+
+  return {
+    __esModule: true,
+    useVideoPlayer,
+    useEvent: jest.fn(() => undefined),
+    VideoPlayer: jest.fn(() => createPlayer()),
+    VideoView,
+    setAudioSessionManagementDisabled: jest.fn().mockResolvedValue(undefined),
+    default: VideoView,
+  };
+});
+
 // Built-in Jest matchers are included directly in @testing-library/react-native v12.4+
 jest.mock('react-native-keys', () => {
   const keys: Record<string, any> = {
@@ -165,6 +274,12 @@ jest.mock('react-native-safe-area-context', () => {
   return {
     SafeAreaProvider: ({ children }: any) =>
       React.createElement(View, null, children),
+    SafeAreaView: ({ children, ...props }: any) =>
+      React.createElement(View, props, children),
+    initialWindowMetrics: {
+      insets: inset,
+      frame,
+    },
     SafeAreaConsumer: ({ children }: any) => children(inset),
     SafeAreaInsetsContext: React.createContext(inset),
     SafeAreaFrameContext: React.createContext(frame),
@@ -172,6 +287,16 @@ jest.mock('react-native-safe-area-context', () => {
     useSafeAreaFrame: jest.fn(() => frame),
   };
 });
+
+// Mock react-native-nitro-modules
+jest.mock('react-native-nitro-modules', () => ({
+  NitroModules: {
+    hasHybridObject: jest.fn(
+      (name: string) => name === 'VideoViewViewManagerFactory',
+    ),
+    createHybridObject: jest.fn(),
+  },
+}));
 
 // Mock react-native-tab-view
 jest.mock('react-native-tab-view', () => {
@@ -217,9 +342,100 @@ jest.mock('react-native-tab-view', () => {
 jest.mock('react-native-gesture-handler', () => {
   const React = require('react');
   const { View } = require('react-native');
+
+  const createGesture = () => {
+    const gesture: any = {};
+    const chainMethods = [
+      'numberOfTaps',
+      'maxDuration',
+      'maxDelay',
+      'minDistance',
+      'minPointers',
+      'maxPointers',
+      'minDuration',
+      'onBegin',
+      'onStart',
+      'onUpdate',
+      'onChange',
+      'onEnd',
+      'onFinalize',
+      'onTouchesDown',
+      'onTouchesMove',
+      'onTouchesUp',
+      'onTouchesCancelled',
+      'enabled',
+      'shouldCancelWhenOutside',
+      'hitSlop',
+    ];
+    chainMethods.forEach(method => {
+      gesture[method] = jest.fn(() => gesture);
+    });
+    return gesture;
+  };
+
+  const Gesture = {
+    Tap: jest.fn(() => createGesture()),
+    Pan: jest.fn(() => createGesture()),
+    Pinch: jest.fn(() => createGesture()),
+    LongPress: jest.fn(() => createGesture()),
+    Rotation: jest.fn(() => createGesture()),
+    Fling: jest.fn(() => createGesture()),
+    Simultaneous: jest.fn((..._args: any[]) => createGesture()),
+    Exclusive: jest.fn((..._args: any[]) => createGesture()),
+    Race: jest.fn((..._args: any[]) => createGesture()),
+  };
+
+  const GestureDetector = ({ children }: any) => {
+    return React.createElement(React.Fragment, null, children);
+  };
+
   return {
     GestureHandlerRootView: ({ children, ...props }: any) =>
       React.createElement(View, props, children),
+    GestureDetector,
+    Gesture,
+    useTapGesture: jest.fn((config?: any) => ({ ...createGesture(), config })),
+    usePanGesture: jest.fn((config?: any) => ({ ...createGesture(), config })),
+    useLongPressGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    usePinchGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    useRotationGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    useFlingGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    useHoverGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    useManualGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    useNativeGesture: jest.fn((config?: any) => ({
+      ...createGesture(),
+      config,
+    })),
+    useExclusiveGestures: jest.fn((...args: any[]) => ({
+      type: 'ExclusiveGesture',
+      gestures: args,
+    })),
+    useSimultaneousGestures: jest.fn((...args: any[]) => ({
+      type: 'SimultaneousGesture',
+      gestures: args,
+    })),
+    useCompetingGestures: jest.fn((...args: any[]) => ({
+      type: 'CompetingGesture',
+      gestures: args,
+    })),
     PanGestureHandler: ({ children }: any) => children,
     TapGestureHandler: ({ children }: any) => children,
     State: {},
@@ -282,4 +498,26 @@ jest.mock('react-native-toast-message', () => {
     default: ToastComponent,
     Toast: ToastComponent,
   };
+});
+
+// Mock react-native-orientation-director
+jest.mock('react-native-orientation-director', () => ({
+  __esModule: true,
+  default: {
+    lockTo: jest.fn(),
+    unlock: jest.fn(),
+    isLockableOrientation: jest.fn(() => true),
+  },
+  Orientation: { portrait: 1, landscape: 5 },
+}));
+
+// Mock VideoToolkit TurboModule
+jest.mock('react-native-video-toolkit/NativeVideoToolkit', () => {
+  const module = {
+    enterFullscreen: jest.fn(async () => true),
+    exitFullscreen: jest.fn(async () => true),
+    isFullscreen: jest.fn(async () => false),
+    isPictureInPictureSupported: jest.fn(() => false),
+  };
+  return { __esModule: true, NativeVideoToolkit: module, default: module };
 });

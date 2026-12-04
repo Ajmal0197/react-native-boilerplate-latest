@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig",
+  "compilerOptions": {
+    "types": []
+  },
+  "exclude": [
+    "example",
+    "docs",
+    "lib",
+    "jest",
+    "**/__tests__/**",
+    "jest.setup.ts",
+    "jest.resolver.js"
+  ]
+}

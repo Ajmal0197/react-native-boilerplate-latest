@@ -1,15 +1,15 @@
 # React Native Production Boilerplate
 
-A starter app for React Native **0.88.1** and React **19.3.0**. The New Architecture (Fabric and TurboModules) is on. TypeScript is strict. Clone it, run it, then replace the sample features with your product.
+A starter app for React Native **0.88.1** and React **19.3.1**. The New Architecture (Fabric and TurboModules) is on. TypeScript is strict. Clone it, run it, then replace the sample features with your product.
 
 This README tells you what is already in the box, where each piece lives, and how to run it. Native build internals and TurboModule walkthroughs are in [docs/DOCUMENTATION.md](./docs/DOCUMENTATION.md). Team workflow is in [CONTRIBUTING.md](./CONTRIBUTING.md). For beginner-friendly guidance on connecting **Jira**, **Postman**, and **Figma** into this codebase, see [docs/SPEC_DRIVEN_DEVELOPMENT.md](./docs/SPEC_DRIVEN_DEVELOPMENT.md). For a full inventory of libraries, ESLint rules, tests, SonarQube, and CI, see the [dev.to walkthrough](https://dev.to/ajmal_hasan/everything-inside-rn-boilerplate-latest-libraries-lint-rules-tests-sonar-and-ci-a-full-46dc).
 
 <p>
   <a href="https://reactnative.dev"><img src="https://img.shields.io/badge/React%20Native-0.88.1-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React Native 0.88.1" /></a>
-  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19.3.0-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19.3.0" /></a>
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19.3.1" /></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 6" /></a>
   <a href="https://reactnative.dev/docs/the-new-architecture/landing-page"><img src="https://img.shields.io/badge/New%20Architecture-Enabled-success?style=flat-square" alt="New Architecture" /></a>
-  <a href="https://jestjs.io/"><img src="https://img.shields.io/badge/Tests-33%20suites%20%2F%20128%20tests-brightgreen?style=flat-square&logo=jest" alt="33 suites, 128 tests" /></a>
+  <a href="https://jestjs.io/"><img src="https://img.shields.io/badge/Tests-56%20suites%20%2F%20370%20tests-brightgreen?style=flat-square&logo=jest" alt="56 suites, 370 tests" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -47,6 +47,11 @@ Screens pushed on top of the tabs:
 | `ProductDetailScreen`            | A photo on Home                 | One item, with its own route                                                         |
 | `LanguageSelectScreen`           | Settings → Language             | English, Spanish, Arabic. Arabic turns on RTL and restarts the app.                  |
 | `TabViewDemoScreen`              | Home or Settings → Features Lab | Live samples: stacked sheets, keyboard sheet, toasts, network errors, request cancel |
+| `MediaShowcaseMenuScreen`        | Home or Settings → Media Hub    | Dual experience player engine: Netflix OTT, Instagram Reels, Live DVR, Toggle Board  |
+| `NetflixDemoScreen`              | Media Showcase → Netflix Demo   | VOD player with gestures, speed, CC, skip intro, floating thumbnails, offline save   |
+| `ReelsDemoScreen`                | Media Showcase → Reels Demo     | Snapping vertical feed (`LegendList`), like heart burst, mute toggle, reel save      |
+| `LiveStreamDemoScreen`           | Media Showcase → Live Stream    | Hotstar live stream with glowing LIVE badge, DVR rewind, Go Live button              |
+| `FeatureToggleBoardScreen`       | Media Showcase → Toggle Board   | Real-time interactive playground for all 24 player feature flags                     |
 
 Non-production builds also mount `BugBubble` (`@lokal-dev/react-native-bugbubble`) so you can inspect network, console, and analytics logs inside the app. Production builds do not render it.
 
@@ -55,6 +60,7 @@ Non-production builds also mount `BugBubble` (`@lokal-dev/react-native-bugbubble
 ## 📐 Spec-Driven Development (SDD)
 
 This boilerplate is structured for **Spec-Driven Development** across the three core engineering pillars:
+
 - **Jira (Product Spec)**: User stories and Gherkin acceptance criteria map 1:1 into Jest unit tests in `__tests__/`.
 - **Figma (Design Spec)**: Component states and design tokens map directly into Unistyles v3 tokens in `src/theme/tokens.ts`.
 - **Postman (API Spec)**: Contract schemas and mock servers generate TypeScript types in `src/types/` and Axios endpoints in `src/api/`.
@@ -65,26 +71,28 @@ This boilerplate is structured for **Spec-Driven Development** across the three 
 
 ## What is included
 
-| Job                 | What we use                                                                                                                        | Where to look                                                            |
-| :------------------ | :--------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
-| UI styling          | Unistyles v3. Styles read `theme.colors` and `theme.spacing`. Light, dark, and system theme.                                       | `src/theme/`                                                             |
-| Navigation          | React Navigation 7. Native stack + bottom tabs. Typed params. Deep links.                                                          | `src/navigation/`                                                        |
-| Server state        | Redux Toolkit. The photo list is the sample slice.                                                                                 | `src/store/redux/`, `src/features/home/store/`                           |
-| UI and auth state   | Zustand. Auth session and theme mode.                                                                                              | `src/store/zustand/`                                                     |
-| HTTP                | Axios. One client, typed endpoints, `normalizeApiError`, silent flag, 401 refresh that logs out on failure.                        | `src/api/`                                                               |
-| Forms               | React Hook Form + Yup. Messages come from i18n.                                                                                    | `src/features/auth/validation/`                                          |
-| Copy                | i18next. English, Spanish, Arabic. No raw strings in JSX.                                                                          | `src/locales/`                                                           |
-| Key-value storage   | MMKV through `@services/storage`. AsyncStorage is not used.                                                                        | `src/services/storage.ts`                                                |
-| Secrets and env     | `react-native-keys`. Separate files for development, staging, and production.                                                      | `keys.example.json`, `src/config/env.ts`                                 |
-| Lists               | `@legendapp/list` (`LegendList`) for the photo feed.                                                                               | `src/features/home/components/PhotoList.tsx`                             |
-| Sheets and keyboard | Software Mansion bottom sheet + `react-native-keyboard-controller`.                                                                | `src/components/organisms/`                                              |
-| Toasts and loader   | `react-native-toast-message` and a root-sibling loader. Call them from anywhere.                                                   | `src/components/organisms/`, `src/services/AppConstant.ts`               |
-| Notifications       | Notifee.                                                                                                                           | `src/features/notifications/`                                            |
-| Native modules      | Codegen specs: device info and a sample battery view.                                                                              | `specs/`, `src/native/`                                                  |
-| Crash reports       | A small facade. Plug in Sentry or Crashlytics with `setCrashReporter`. Until then it is a no-op. Wired to the root error boundary. | `src/services/crashReporting.ts`                                         |
-| Tests               | Jest and React Native Testing Library. 33 suites, 128 tests. Coverage thresholds are enforced.                                     | `__tests__/`, `jest.config.js`                                           |
-| Code quality scan   | Local SonarQube community server. Host scanner via `@sonar/scan`.                                                                  | `docker-compose.yml`, `sonar-project.properties`                         |
-| CI and git hooks    | One script for every host. GitHub Actions and GitLab CI both call it. Husky, lint-staged, commitlint (Conventional Commits).       | `scripts/ci.sh`, `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `.husky/` |
+| Job                 | What we use                                                                                                                                                            | Where to look                                                            |
+| :------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| UI styling          | Unistyles v3. Styles read `theme.colors` and `theme.spacing`. Light, dark, and system theme.                                                                           | `src/theme/`                                                             |
+| Navigation          | React Navigation 7. Native stack + bottom tabs. Typed params. Deep links.                                                                                              | `src/navigation/`                                                        |
+| Server state        | Redux Toolkit. The photo list is the sample slice.                                                                                                                     | `src/store/redux/`, `src/features/home/store/`                           |
+| UI and auth state   | Zustand. Auth session and theme mode.                                                                                                                                  | `src/store/zustand/`                                                     |
+| HTTP                | Axios. One client, typed endpoints, `normalizeApiError`, silent flag, 401 refresh that logs out on failure.                                                            | `src/api/`                                                               |
+| Forms               | React Hook Form + Yup. Messages come from i18n.                                                                                                                        | `src/features/auth/validation/`                                          |
+| Copy                | i18next. English, Spanish, Arabic. No raw strings in JSX.                                                                                                              | `src/locales/`                                                           |
+| Key-value storage   | MMKV through `@services/storage`. AsyncStorage is not used.                                                                                                            | `src/services/storage.ts`                                                |
+| Secrets and env     | `react-native-keys`. Separate files for development, staging, and production.                                                                                          | `keys.example.json`, `src/config/env.ts`                                 |
+| Lists               | `@legendapp/list` (`LegendList`) for the photo feed.                                                                                                                   | `src/features/home/components/PhotoList.tsx`                             |
+| Sheets and keyboard | Software Mansion bottom sheet + `react-native-keyboard-controller`.                                                                                                    | `src/components/organisms/`                                              |
+| Toasts and loader   | `react-native-toast-message` and a root-sibling loader. Call them from anywhere.                                                                                       | `src/components/organisms/`, `src/services/AppConstant.ts`               |
+| Notifications       | Notifee.                                                                                                                                                               | `src/features/notifications/`                                            |
+| Native modules      | Codegen specs: device info and a sample battery view.                                                                                                                  | `specs/`, `src/native/`                                                  |
+| Media Player SDK    | `react-native-video-toolkit` local workspace package built on `react-native-video` v7, Reanimated 4 slider, BottomSheet settings, gestures & captions.                 | `packages/react-native-video-toolkit/`, `src/features/media-demo/`       |
+| Crash reports       | A small facade. Plug in Sentry or Crashlytics with `setCrashReporter`. Until then it is a no-op. Wired to the root error boundary.                                     | `src/services/crashReporting.ts`                                         |
+| Tests               | Jest and React Native Testing Library. 39 app suites (152 tests) plus 17 `react-native-video-toolkit` suites (218 tests). Coverage thresholds are enforced on the app. | `__tests__/`, `jest.config.js`, `packages/react-native-video-toolkit/`   |
+| Code quality scan   | Local SonarQube community server. Host scanner via `@sonar/scan`.                                                                                                      | `docker-compose.yml`, `sonar-project.properties`                         |
+| CI and git hooks    | One script for every host. GitHub Actions and GitLab CI both call it. Husky, lint-staged, commitlint (Conventional Commits).                                           | `scripts/ci.sh`, `.github/workflows/ci.yml`, `.gitlab-ci.yml`, `.husky/` |
+| AI rules & skills   | Antigravity rules/skills and Cursor rules: Callstack RN performance (`react-native-best-practices`) and `reactnative.directory` package checks (`rn-directory-check`). | `.agents/`, `.cursor/rules/`                                             |
 
 ---
 
@@ -96,8 +104,12 @@ Shared UI that is not tied to one feature goes in `src/components/` (atoms, mole
 
 ```text
 RN_BoilerplateLatest/
+├── .agents/                 # Antigravity rules & skills (rn-directory-check, react-native-best-practices)
+├── .cursor/rules/           # Cursor rules mirroring project architecture, RN, testing, and directory checks
 ├── android/                 # Android project, flavors, release signing
 ├── ios/                     # Xcode project and schemes (Dev, Staging, Production)
+├── packages/
+│   └── react-native-video-toolkit/ # Standalone video toolkit package (VideoProvider, VideoPlayer, DefaultLayout, Captions, Gestures)
 ├── specs/                   # Codegen specs for TurboModules and Fabric views
 ├── src/
 │   ├── api/                 # Axios client, endpoints, error normalizer
@@ -107,6 +119,7 @@ RN_BoilerplateLatest/
 │   ├── features/
 │   │   ├── auth/            # Login, register, mock-or-real auth API
 │   │   ├── home/            # Photo list, product detail, Features Lab
+│   │   ├── media-demo/      # Showcase screens for react-native-video-toolkit (Netflix, Reels, Live, Toggles)
 │   │   ├── notifications/   # Local notifications
 │   │   └── settings/        # Theme, language, logout
 │   ├── hooks/               # useIsDark, useApiCancellation, useDebounce, ...
@@ -117,7 +130,7 @@ RN_BoilerplateLatest/
 │   ├── store/               # Redux store and Zustand stores
 │   ├── theme/               # Colors, spacing, typography, Unistyles setup
 │   └── types/               # Ambient types (env, axios, i18next)
-├── __tests__/               # Jest tests, mirroring src/
+├── __tests__/               # Jest tests, mirroring src/ and packages/
 ├── keys.example.json        # Template. Copy this. Do not commit real keys.
 ├── CONTRIBUTING.md
 └── package.json
@@ -322,6 +335,7 @@ setCrashReporter({
 - New native modules are TurboModules or Fabric components, with a spec in `specs/`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org). Husky runs lint-staged and commitlint.
 - CI runs `scripts/ci.sh`: typecheck, lint, format, tests with coverage, and knip. GitHub Actions (`.github/workflows/ci.yml`) and GitLab CI (`.gitlab-ci.yml`) both call that script. Jenkins, Bitbucket, CircleCI, or Azure Pipelines run `bash scripts/ci.sh` on Node 22. `bash scripts/ci.sh audit` is the dependency audit and is allowed to fail.
+- Third-party React Native libraries are verified against [React Native Directory](https://reactnative.directory/) (maintained status, download popularity, New Architecture, and bare iOS/Android compatibility) before installation via `.agents/rules/rn-directory-check.md`, `.agents/skills/rn-directory-check/SKILL.md`, and `.cursor/rules/rn-directory-check.mdc`.
 
 ---
 

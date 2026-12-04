@@ -78,6 +78,20 @@ export const HomeScreen = ({ navigation }: TabScreenProps<'Home'>) => {
             {t('home.labLink')}
           </Text>
         </TouchableOpacity>
+        <Spacer size="xs" />
+        <TouchableOpacity
+          style={styles.mediaShowcaseCard}
+          onPress={() => navigation.navigate('MediaShowcase')}
+          testID="btn-navigate-media-showcase"
+        >
+          <Text
+            variant="caption"
+            weight="bold"
+            style={styles.mediaShowcaseText}
+          >
+            🎬 Video Toolkit Showcase (OTT / Reels / Live)
+          </Text>
+        </TouchableOpacity>
       </View>
 
       <PhotoList
@@ -126,6 +140,16 @@ const styles = StyleSheet.create(theme => ({
     paddingVertical: theme.spacing.sm,
     paddingHorizontal: theme.spacing.md,
     alignItems: 'center',
+  },
+  mediaShowcaseCard: {
+    backgroundColor: theme.colors.primary,
+    borderRadius: theme.borderRadius.sm,
+    paddingVertical: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.md,
+    alignItems: 'center',
+  },
+  mediaShowcaseText: {
+    color: theme.colors.card,
   },
 }));
 

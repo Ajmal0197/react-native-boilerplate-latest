@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+android/
+ios/
+coverage/
+packages/*/lib/
+.yarn/
+yarn.lock
+*.jsbundle
+*.bundle

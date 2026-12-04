@@ -11,7 +11,10 @@ import ErrorBoundary from 'react-native-error-boundary';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { RootSiblingParent } from 'react-native-root-siblings';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import {
+  initialWindowMetrics,
+  SafeAreaProvider,
+} from 'react-native-safe-area-context';
 import RNToastMessage from 'react-native-toast-message';
 import { Provider } from 'react-redux';
 import {
@@ -79,7 +82,7 @@ export const App = () => {
         FallbackComponent={ErrorFallback}
         onError={handleBoundaryError}
       >
-        <SafeAreaProvider>
+        <SafeAreaProvider initialMetrics={initialWindowMetrics}>
           <KeyboardProvider>
             <BottomSheetProvider>
               <RootSiblingParent>

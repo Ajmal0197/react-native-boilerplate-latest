@@ -1,0 +1,16 @@
+---
+description: Verify React Native packages on https://reactnative.directory/ for maintenance, downloads, New Architecture, and project fit before installing or auditing.
+globs: package.json,packages/*/package.json
+alwaysApply: false
+---
+
+# React Native Directory Package Check
+
+Reference file: `.agents/skills/rn-directory-check/SKILL.md`
+
+Use this rule when:
+- Installing, proposing, or replacing any React Native dependency (`yarn add`)
+- Auditing installed libraries in `package.json` or `packages/*/package.json`
+- Evaluating New Architecture, bare iOS/Android compatibility, maintenance status, or download popularity via `https://reactnative.directory/`
+
+Always share directory findings (maintained status, downloads, New Architecture + iOS/Android support, and top alternatives) and ask the user to confirm before adding or changing dependencies.

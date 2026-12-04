@@ -1472,6 +1472,29 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - react-native-orientation-director (3.1.0):
+    - hermes-engine
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - react-native-pager-view (10.0.3):
     - hermes-engine
     - RCTRequired
@@ -1982,7 +2005,7 @@ PODS:
     - React-perflogger (= 0.88.1)
     - React-utils (= 0.88.1)
     - ReactNativeDependencies
-  - ReactNativeBottomSheet (1.1.0):
+  - ReactNativeBottomSheet (1.1.1):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -2006,6 +2029,30 @@ PODS:
     - ReactNativeDependencies
     - Yoga
   - ReactNativeDependencies (0.88.1)
+  - ReactNativeVideo (7.0.0-beta.15):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - RNGestureHandler (3.5.0):
     - hermes-engine
     - RCTRequired
@@ -2358,6 +2405,29 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - VideoToolkit (2.0.0):
+    - hermes-engine
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - Yoga (0.0.0):
     - React-Core-prebuilt
 
@@ -2414,6 +2484,7 @@ DEPENDENCIES:
   - React-mutationobservernativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/mutationobserver`)
   - react-native-keyboard-controller (from `../node_modules/react-native-keyboard-controller`)
   - react-native-keys (from `../node_modules/react-native-keys`)
+  - react-native-orientation-director (from `../node_modules/react-native-orientation-director`)
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-restart (from `../node_modules/react-native-restart`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
@@ -2455,6 +2526,7 @@ DEPENDENCIES:
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - "ReactNativeBottomSheet (from `../node_modules/@swmansion/react-native-bottom-sheet`)"
   - ReactNativeDependencies (from `../node_modules/react-native/third-party-podspecs/ReactNativeDependencies.podspec`)
+  - ReactNativeVideo (from `../node_modules/react-native-video`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNLocalize (from `../node_modules/react-native-localize`)
   - "RNNotifee (from `../node_modules/@notifee/react-native`)"
@@ -2464,6 +2536,7 @@ DEPENDENCIES:
   - RNWorklets (from `../node_modules/react-native-worklets`)
   - SocketRocket (from `build/rndeps-facades/SocketRocket`)
   - Unistyles (from `../node_modules/react-native-unistyles`)
+  - VideoToolkit (from `../node_modules/react-native-video-toolkit`)
   - Yoga (from `build/rncore-facades/Yoga`)
 
 SPEC REPOS:
@@ -2576,6 +2649,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-keyboard-controller"
   react-native-keys:
     :path: "../node_modules/react-native-keys"
+  react-native-orientation-director:
+    :path: "../node_modules/react-native-orientation-director"
   react-native-pager-view:
     :path: "../node_modules/react-native-pager-view"
   react-native-restart:
@@ -2658,6 +2733,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@swmansion/react-native-bottom-sheet"
   ReactNativeDependencies:
     :podspec: "../node_modules/react-native/third-party-podspecs/ReactNativeDependencies.podspec"
+  ReactNativeVideo:
+    :path: "../node_modules/react-native-video"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
   RNLocalize:
@@ -2676,6 +2753,8 @@ EXTERNAL SOURCES:
     :path: build/rndeps-facades/SocketRocket
   Unistyles:
     :path: "../node_modules/react-native-unistyles"
+  VideoToolkit:
+    :path: "../node_modules/react-native-video-toolkit"
   Yoga:
     :path: build/rncore-facades/Yoga
 
@@ -2733,6 +2812,7 @@ SPEC CHECKSUMS:
   React-mutationobservernativemodule: b97a67c29f724d18a92379e7390f24350acb433a
   react-native-keyboard-controller: f4c33f83521c47c3f1d5857218462fd31c995518
   react-native-keys: ead57e7c917e0e3ee1c17381816d0016fcedb3be
+  react-native-orientation-director: 6ad88c06e3dbdd77c2c1876526075d40ac1744d1
   react-native-pager-view: 8146b5d9fd255d2c6dc32000b04b8116cdb98713
   react-native-restart: d3643d64dcf5fb56e56935626eec480a728043cb
   react-native-safe-area-context: 56700b839169ce88ffcec68c40447916fe512462
@@ -2772,8 +2852,9 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: 2dbb2d65f3a487b8a69449f5b1b12b44656d2204
   ReactCodegen: 74502788de004486d4d6d6243a56a5dc3d17c132
   ReactCommon: b63ce798b898ed77c6cfdeb80b18080161f52ed5
-  ReactNativeBottomSheet: dd7d6119d1ddaaa3b1843eae04c0d7a20c0672e5
+  ReactNativeBottomSheet: fa0443c35f06a3e1bdd9eb636a5f4791314e50d8
   ReactNativeDependencies: a5164c3ebbe90d992022b5d9cbabbf770a6d7d05
+  ReactNativeVideo: b298a54334be5cbdd0d6a7b35ddedb1914760719
   RNGestureHandler: 3eb406a87932ac20e2909d36728129821fafbcdb
   RNLocalize: 6b1ada941cb6116aace7d9f508a9fdd24d792ff8
   RNNotifee: 5e3b271e8ea7456a36eec994085543c9adca9168
@@ -2784,6 +2865,7 @@ SPEC CHECKSUMS:
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   SwiftUIIntrospect: fee9aa07293ee280373a591e1824e8ddc869ba5d
   Unistyles: efded177daa28c455d59225e1ba5082e0b229bf8
+  VideoToolkit: a22559ccb07e19b6a35ea2bda2a9215e0ae4a884
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
 PODFILE CHECKSUM: c60544e13a83a12b08a474d0babc9c195d190eb2

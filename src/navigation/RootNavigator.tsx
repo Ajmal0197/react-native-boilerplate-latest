@@ -5,6 +5,13 @@ import { ProductDetailScreen, TabViewDemoScreen } from '@features/home';
 import { LanguageSelectScreen } from '@features/settings';
 import { useIsDark } from '@hooks/useIsDark';
 import { useAuthStore } from '@store/zustand/useAuthStore';
+import {
+  FeatureToggleBoardScreen,
+  LiveStreamDemoScreen,
+  MediaShowcaseMenuScreen,
+  NetflixDemoScreen,
+  ReelsDemoScreen,
+} from '../features/media-demo';
 import { AppNavigator } from './AppNavigator';
 import { AuthNavigator } from './AuthNavigator';
 
@@ -45,6 +52,42 @@ export const RootNavigator = () => {
       <Stack.Screen
         name="TabViewDemo"
         component={TabViewDemoScreen}
+        options={{
+          animation: 'slide_from_right',
+        }}
+      />
+      {/* Video Toolkit Showcase Routes */}
+      <Stack.Screen
+        name="MediaShowcase"
+        component={MediaShowcaseMenuScreen}
+        options={{
+          animation: 'slide_from_right',
+        }}
+      />
+      <Stack.Screen
+        name="NetflixDemo"
+        component={NetflixDemoScreen}
+        options={{
+          animation: 'slide_from_right',
+        }}
+      />
+      <Stack.Screen
+        name="ReelsDemo"
+        component={ReelsDemoScreen}
+        options={{
+          animation: 'slide_from_bottom',
+        }}
+      />
+      <Stack.Screen
+        name="LiveStreamDemo"
+        component={LiveStreamDemoScreen}
+        options={{
+          animation: 'slide_from_right',
+        }}
+      />
+      <Stack.Screen
+        name="FeatureToggleBoard"
+        component={FeatureToggleBoardScreen}
         options={{
           animation: 'slide_from_right',
         }}
