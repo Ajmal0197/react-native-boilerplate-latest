@@ -54,16 +54,9 @@
     "video",
     "player"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/2004durgesh/react-native-video-toolkit.git"
-  },
-  "author": "Durgesh Kumar Dwivedi <durgeshdwivedi81@gmail.com> (https://github.com/2004durgesh)",
+  "author": "Project Contributors",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/2004durgesh/react-native-video-toolkit/issues"
-  },
-  "homepage": "https://react-native-video-toolkit-docs.vercel.app/",
+  "homepage": "https://example.com/react-native-video-toolkit",
   "devDependencies": {
     "@react-native/babel-preset": "0.88.1",
     "@react-native/jest-preset": "0.88.1",
