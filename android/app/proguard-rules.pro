@@ -111,7 +111,7 @@
 -keep class com.reactnativekeyboardcontroller.** { *; }
 -keepclassmembers class com.reactnativekeyboardcontroller.** { *; }
 
-# @notifee/react-native
+# react-native-notify-kit
 -keep class app.notifee.core.** { *; }
 -keepclassmembers class app.notifee.core.** { *; }
 -keep class io.invertase.notifee.** { *; }

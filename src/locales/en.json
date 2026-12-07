@@ -61,7 +61,7 @@
     "unreadCount_zero": "No new notifications",
     "unreadCount_one": "{{count}} new notification",
     "unreadCount_other": "{{count}} new notifications",
-    "cardTitle": "Push Notifications with Notifee",
+    "cardTitle": "Push Notifications with NotifyKit",
     "permissionNeededTitle": "Permission needed",
     "permissionNeededBody": "Please enable notifications in device settings.",
     "scheduledStatus": "Notification scheduled! Expect it in 5 seconds...",

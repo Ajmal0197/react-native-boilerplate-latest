@@ -3,10 +3,10 @@ import notifee, {
   AndroidImportance,
   TriggerType,
   TimestampTrigger,
-} from '@notifee/react-native';
+} from 'react-native-notify-kit';
 
 /**
- * Centralized Notification Service using @notifee/react-native
+ * Centralized Notification Service using react-native-notify-kit
  *
  * Handles permissions, notification channels (Android), instant notifications,
  * and scheduled notifications with proper foreground/background handling.

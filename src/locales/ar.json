@@ -61,7 +61,7 @@
     "unreadCount_zero": "لا توجد إشعارات جديدة",
     "unreadCount_one": "إشعار واحد جديد",
     "unreadCount_other": "{{count}} إشعارات جديدة",
-    "cardTitle": "الإشعارات الفورية باستخدام Notifee",
+    "cardTitle": "الإشعارات الفورية باستخدام NotifyKit",
     "permissionNeededTitle": "الإذن مطلوب",
     "permissionNeededBody": "يرجى تفعيل الإشعارات من إعدادات الجهاز.",
     "scheduledStatus": "تمت جدولة الإشعار! توقعه خلال 5 ثوانٍ...",

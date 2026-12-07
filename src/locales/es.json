@@ -61,7 +61,7 @@
     "unreadCount_zero": "Sin notificaciones nuevas",
     "unreadCount_one": "{{count}} notificación nueva",
     "unreadCount_other": "{{count}} notificaciones nuevas",
-    "cardTitle": "Notificaciones push con Notifee",
+    "cardTitle": "Notificaciones push con NotifyKit",
     "permissionNeededTitle": "Permiso necesario",
     "permissionNeededBody": "Activa las notificaciones en los ajustes del dispositivo.",
     "scheduledStatus": "¡Notificación programada! Llegará en 5 segundos...",

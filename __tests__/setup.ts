@@ -203,16 +203,16 @@ jest.mock('react-native-localize', () => ({
   findBestAvailableLanguage: () => ({ languageTag: 'en', isRTL: false }),
 }));
 
-// Mock @notifee/react-native
-jest.mock('@notifee/react-native', () => ({
+// Mock react-native-notify-kit
+jest.mock('react-native-notify-kit', () => ({
   requestPermission: jest.fn().mockResolvedValue({ authorizationStatus: 1 }),
   createChannel: jest.fn().mockResolvedValue('default_channel'),
   displayNotification: jest.fn().mockResolvedValue('notification_id'),
   createTriggerNotification: jest.fn().mockResolvedValue('trigger_id'),
   cancelNotification: jest.fn().mockResolvedValue(undefined),
   cancelAllNotifications: jest.fn().mockResolvedValue(undefined),
-  AndroidImportance: { HIGH: 4 },
-  TriggerType: { TIMESTAMP: 0 },
+  AndroidImportance: { NONE: 0, MIN: 1, LOW: 2, DEFAULT: 3, HIGH: 4 },
+  TriggerType: { TIMESTAMP: 0, INTERVAL: 1 },
 }));
 
 // Mock react-native-keyboard-controller

@@ -7,7 +7,7 @@ alwaysApply: true
 
 ## Stack
 
-RN CLI 0.88+, New Architecture (Fabric + TurboModules), TypeScript strict, Hermes, Unistyles v3, React Navigation 7, Redux Toolkit (primary), Zustand (auth/UI), MMKV, Axios, RHF + Yup, i18next, Notifee.
+RN CLI 0.88+, New Architecture (Fabric + TurboModules), TypeScript strict, Hermes, Unistyles v3, React Navigation 7, Redux Toolkit (primary), Zustand (auth/UI), MMKV, Axios, RHF + Yup, i18next, NotifyKit (`react-native-notify-kit`).
 
 ## Where code goes
 

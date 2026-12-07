@@ -20,7 +20,7 @@ A production-ready, feature-driven **React Native CLI (v0.88+)** boilerplate bui
 12. [Multi-language & RTL Support (i18n)](#-multi-language--rtl-support-i18n)
 13. [Forms & Validation — React Hook Form + Yup](#-forms--validation--react-hook-form--yup)
 14. [Native TurboModules & Fabric Components](#-native-turbomodules--fabric-components)
-15. [Local Notifications — Notifee](#-local-notifications--notifee)
+15. [Local Notifications — NotifyKit](#-local-notifications--notifykit)
 16. [Minification, Resource Shrinking & Obfuscation](#-minification-resource-shrinking--obfuscation)
 17. [Global Loader & Network Architecture](#-global-loader--network-architecture)
 18. [Native Bottom Toast & Global Network Error Display](#-native-bottom-toast--global-network-error-display)
@@ -50,7 +50,7 @@ A production-ready, feature-driven **React Native CLI (v0.88+)** boilerplate bui
 | **Navigation**       | [React Navigation v7](https://reactnavigation.org)                                                             | Native Stack + Bottom Tabs navigation with deep linking                    |
 | **Lists**            | [@legendapp/list](https://legendapp.com/open-source/list/)                                                     | Virtualized, high-performance lists with estimated item sizing             |
 | **Keyboard**         | [react-native-keyboard-controller](https://kirillzyusko.github.io/react-native-keyboard-controller/)           | Edge-to-edge window insets and keyboard tracking                           |
-| **Notifications**    | [@notifee/react-native](https://notifee.app)                                                                   | Local notifications, channels, and background triggers                     |
+| **Notifications**    | [react-native-notify-kit](https://github.com/marcocrupi/react-native-notify-kit)                               | Local notifications, channels, and background triggers                     |
 | **Animations**       | [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/)                                 | Worklet-based 60/120fps UI thread animations                               |
 | **Network**          | [Axios](https://axios-http.com)                                                                                | Interceptors, Bearer token injection, automatic 401 refresh, and errors    |
 | **Global Loader**    | [react-native-root-siblings](https://github.com/magicismight/react-native-root-siblings)                       | Fullscreen overlay with reference counting, controllable from anywhere     |
@@ -159,7 +159,7 @@ If you are coming from native Android (Kotlin / Jetpack Compose):
 | `ViewModel` + `StateFlow`       | Redux Toolkit slice or Zustand store                        | [`src/store/`](../src/store/)                                                                                                                           |
 | `SharedPreferences`             | MMKV (`storage.getString`, `storage.set`)                   | [`src/services/storage.ts`](../src/services/storage.ts)                                                                                                 |
 | `strings.xml`                   | JSON translation catalogs (`en.json`, `es.json`, `ar.json`) | [`src/locales/`](../src/locales/)                                                                                                                       |
-| `NotificationManager` / Channel | `@notifee/react-native` channels and triggers               | [`src/services/notification.ts`](../src/services/notification.ts)                                                                                       |
+| `NotificationManager` / Channel | `react-native-notify-kit` channels and triggers             | [`src/services/notification.ts`](../src/services/notification.ts)                                                                                       |
 | `@ReactMethod` (Old Bridge)     | TurboModule via C++ JSI (`NativeAppDeviceInfoSpec`)         | [`android/app/src/main/java/com/rn_boilerplate_latest/DeviceInfoModule.kt`](../android/app/src/main/java/com/rn_boilerplate_latest/DeviceInfoModule.kt) |
 | `build.gradle` properties       | `android/gradle.properties` (`newArchEnabled=true`)         | [`android/gradle.properties`](../android/gradle.properties)                                                                                             |
 
@@ -177,7 +177,7 @@ If you are coming from native iOS (Swift / SwiftUI / UIKit):
 | `ObservableObject` / `@Published` | Redux / Zustand hooks (`useAppSelector`, `useAuthStore`)   | [`src/store/`](../src/store/)                                                                       |
 | `UserDefaults`                    | MMKV (`storage.getString`, `storage.set`)                  | [`src/services/storage.ts`](../src/services/storage.ts)                                             |
 | `Localizable.strings`             | i18next translation resources                              | [`src/locales/`](../src/locales/)                                                                   |
-| `UNUserNotificationCenter`        | Notifee notification manager                               | [`src/services/notification.ts`](../src/services/notification.ts)                                   |
+| `UNUserNotificationCenter`        | NotifyKit notification manager                             | [`src/services/notification.ts`](../src/services/notification.ts)                                   |
 | `RCTBridgeModule`                 | TurboModule (`NativeDeviceInfo.mm` conforming to JSI spec) | [`ios/RN_Boilerplate_Latest/NativeDeviceInfo.mm`](../ios/RN_Boilerplate_Latest/NativeDeviceInfo.mm) |
 
 ---
@@ -288,13 +288,13 @@ RN_BoilerplateLatest/
 │   ├── features/                     # 📦 Feature-driven modules
 │   │   ├── auth/                     #    Login & Register screens with Yup & React Hook Form
 │   │   ├── home/                     #    Photo/Product list with LegendList & Redux, TabViewDemoScreen
-│   │   ├── notifications/            #    Notifee local notification triggers
+│   │   ├── notifications/            #    NotifyKit local notification triggers
 │   │   └── settings/                 #    Theme toggle, language switcher, device info
 │   ├── hooks/                        # 🪝 Reusable custom hooks (useApiCancellation, useDebounce, etc.)
 │   ├── locales/                      # 🌍 Translation catalogs (en, es, ar with RTL support)
 │   ├── native/                       # 📱 Type-safe TS wrappers for TurboModules & Fabric
 │   ├── navigation/                   # 🧭 Type-safe React Navigation (Root, App, Auth Navigators)
-│   ├── services/                     # 🔧 MMKV storage, i18n, Notifee, Day.js
+│   ├── services/                     # 🔧 MMKV storage, i18n, NotifyKit, Day.js
 │   ├── store/                        # 🏪 Global State Management
 │   │   ├── redux/                    #    Primary Store: Redux Toolkit (store, rootReducer, slices)
 │   │   └── zustand/                  #    Optional Store: Zustand stores with MMKV persistence
@@ -303,7 +303,7 @@ RN_BoilerplateLatest/
 │   └── utils/                        # 🛠️ Pure utilities (formatters, validators, logger)
 └── __tests__/                        # 🧪 Consolidated Test Suite (21 suites, 85 tests)
     ├── App.test.tsx                  #    Root App rendering test
-    ├── setup.ts                      #    Global Jest mocks (MMKV, Reanimated, LegendList, Notifee, BottomSheet)
+    ├── setup.ts                      #    Global Jest mocks (MMKV, Reanimated, LegendList, NotifyKit, BottomSheet)
     ├── test-utils.tsx                #    Custom render() wrapped with Redux & Theme providers
     ├── api/                          #    API error normalizer tests (errors.test.ts)
     ├── components/                   #    Component tests (Button, Text, GlobalLoader, Toast, StackedBottomSheet, KeyboardBottomSheet)
@@ -516,7 +516,7 @@ The New Architecture is enabled by default.
 
 ---
 
-## 🔔 Local Notifications — Notifee
+## 🔔 Local Notifications — NotifyKit
 
 Preconfigured notification channels and scheduling in [`src/services/notification.ts`](../src/services/notification.ts):
 
@@ -542,7 +542,7 @@ Production release builds are hardened out-of-the-box:
 
 1. **Android R8 / ProGuard (`minifyEnabled true`, `shrinkResources true`)**:
    - Strips unused Java/Kotlin bytecode and shrinks unused resources.
-   - [`android/app/proguard-rules.pro`](../android/app/proguard-rules.pro) includes rules for every library (`react-native-mmkv`, `nitro-modules`, `reanimated`, `screens`, `notifee`, `unistyles`) to prevent runtime crashes.
+   - [`android/app/proguard-rules.pro`](../android/app/proguard-rules.pro) includes rules for every library (`react-native-mmkv`, `nitro-modules`, `reanimated`, `screens`, `react-native-notify-kit`, `unistyles`) to prevent runtime crashes.
    - Retains line numbers for crash tracking services.
 2. **Hermes Bytecode Compilation**:
    - `hermesFlags = ["-O", "-output-source-map"]` compiles the JavaScript bundle into binary bytecode (`.hbc`), preventing plaintext extraction.

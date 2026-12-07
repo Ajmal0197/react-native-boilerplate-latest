@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import notifee from '@notifee/react-native';
+import notifee from 'react-native-notify-kit';
 import { notificationService } from '@services/notification';
 
 const mockedNotifee = notifee as unknown as Record<string, jest.Mock>;

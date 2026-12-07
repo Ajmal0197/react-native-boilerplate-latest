@@ -36,7 +36,7 @@ After login, three tabs:
 | Tab      | Screen                | What it shows                                                                                             |
 | :------- | :-------------------- | :-------------------------------------------------------------------------------------------------------- |
 | Home     | `HomeScreen`          | Searchable photo list (JSONPlaceholder) in a `LegendList`, plus a link to the Features Lab                |
-| Alerts   | `NotificationsScreen` | Local notifications through Notifee                                                                       |
+| Alerts   | `NotificationsScreen` | Local notifications through NotifyKit                                                                     |
 | Settings | `SettingsScreen`      | Signed-in user, light / dark / auto theme, language, TurboModule device info, Fabric battery view, logout |
 
 Screens pushed on top of the tabs:
@@ -85,7 +85,7 @@ This boilerplate is structured for **Spec-Driven Development** across the three 
 | Lists               | `@legendapp/list` (`LegendList`) for the photo feed.                                                                                                                   | `src/features/home/components/PhotoList.tsx`                             |
 | Sheets and keyboard | Software Mansion bottom sheet + `react-native-keyboard-controller`.                                                                                                    | `src/components/organisms/`                                              |
 | Toasts and loader   | `react-native-toast-message` and a root-sibling loader. Call them from anywhere.                                                                                       | `src/components/organisms/`, `src/services/AppConstant.ts`               |
-| Notifications       | Notifee.                                                                                                                                                               | `src/features/notifications/`                                            |
+| Notifications       | NotifyKit (`react-native-notify-kit`).                                                                                                                                 | `src/features/notifications/`                                            |
 | Native modules      | Codegen specs: device info and a sample battery view.                                                                                                                  | `specs/`, `src/native/`                                                  |
 | Media Player SDK    | `react-native-video-toolkit` local workspace package built on `react-native-video` v7, Reanimated 4 slider, BottomSheet settings, gestures & captions.                 | `packages/react-native-video-toolkit/`, `src/features/media-demo/`       |
 | Crash reports       | A small facade. Plug in Sentry or Crashlytics with `setCrashReporter`. Until then it is a no-op. Wired to the root error boundary.                                     | `src/services/crashReporting.ts`                                         |
