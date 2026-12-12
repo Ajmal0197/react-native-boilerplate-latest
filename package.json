@@ -34,7 +34,11 @@
     "sonar": "yarn test:coverage && sonar-scanner",
     "sonar:start": "docker-compose up -d",
     "sonar:stop": "docker-compose stop",
-    "sonar:open": "open http://localhost:9000/dashboard?id=RN_Boilerplate_Latest"
+    "sonar:open": "open http://localhost:9000/dashboard?id=RN_Boilerplate_Latest",
+    "qa:ios": "agent-device test e2e/flows --platform ios --timeout 180000",
+    "qa:android": "agent-device test e2e/flows --platform android --timeout 180000",
+    "qa:ios:junit": "agent-device test e2e/flows --platform ios --reporter junit:e2e/results-ios.xml --timeout 180000",
+    "qa:android:junit": "agent-device test e2e/flows --platform android --reporter junit:e2e/results-android.xml --timeout 180000"
   },
   "workspaces": [
     "packages/*"

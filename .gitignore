@@ -138,3 +138,9 @@ yarn-error.log*
 
 # ─── Editors & Tooling ─────────────────────────────────────────────────────
 .vscode/.react/
+.agent-device/
+
+# ─── E2E Artifacts & Reports ───────────────────────────────────────────────
+e2e/results-*.xml
+e2e/artifacts/
+e2e/**/*.mp4

@@ -75,6 +75,7 @@ export const NotificationsScreen = (
           <Button
             title={t('notifications.instantButton')}
             onPress={handleInstant}
+            testID="btn-notify-instant"
           />
 
           <Spacer size="md" />
@@ -83,10 +84,11 @@ export const NotificationsScreen = (
             title={t('notifications.scheduleButton')}
             variant="outline"
             onPress={handleScheduled}
+            testID="btn-notify-schedule"
           />
 
           {scheduledStatus && (
-            <View style={styles.statusBox}>
+            <View style={styles.statusBox} testID="notify-scheduled-status">
               <Text variant="caption" tone="success" center>
                 {scheduledStatus}
               </Text>

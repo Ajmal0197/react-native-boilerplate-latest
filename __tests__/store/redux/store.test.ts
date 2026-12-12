@@ -57,4 +57,46 @@ describe('Redux store configuration', () => {
     expect(storeA.getState().home.products).toHaveLength(0);
     expect(storeB.getState().home.products.length).toBeGreaterThan(0);
   });
+
+  it('registers Reactotron dev enhancer when running outside Jest in __DEV__', () => {
+    const runtimeEnv = (
+      globalThis as {
+        process?: { env?: Record<string, string | undefined> };
+      }
+    ).process?.env;
+    const previousWorkerId = runtimeEnv?.JEST_WORKER_ID;
+    const mockEnhancer = jest.fn(
+      (next: any) =>
+        (...args: any[]) =>
+          next(...args),
+    );
+    jest.resetModules();
+    jest.doMock('@reactotron', () => ({
+      __esModule: true,
+      default: { createEnhancer: () => mockEnhancer },
+    }));
+
+    try {
+      if (runtimeEnv) {
+        delete runtimeEnv.JEST_WORKER_ID;
+      }
+      const isolatedModule =
+        require('@store/redux/store') as typeof import('@store/redux/store');
+      expect(mockEnhancer).toHaveBeenCalledTimes(1);
+
+      const devStore = isolatedModule.createStore();
+      expect(devStore.getState().home).toBeDefined();
+      expect(mockEnhancer).toHaveBeenCalledTimes(2);
+
+      const testOnlyStore = isolatedModule.createTestStore();
+      expect(testOnlyStore.getState().home).toBeDefined();
+      expect(mockEnhancer).toHaveBeenCalledTimes(2);
+    } finally {
+      if (runtimeEnv) {
+        runtimeEnv.JEST_WORKER_ID = previousWorkerId;
+      }
+      jest.dontMock('@reactotron');
+      jest.resetModules();
+    }
+  });
 });

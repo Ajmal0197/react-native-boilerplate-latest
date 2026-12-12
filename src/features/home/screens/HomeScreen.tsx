@@ -67,6 +67,7 @@ export const HomeScreen = ({ navigation }: TabScreenProps<'Home'>) => {
           value={searchQuery}
           onChangeText={setSearchQuery}
           clearButtonMode="while-editing"
+          testID="home-input-search"
         />
         <Spacer size="xs" />
         <TouchableOpacity

@@ -87,6 +87,7 @@ export const SettingsScreen = ({ navigation }: TabScreenProps<'Settings'>) => {
                 size="sm"
                 variant="outline"
                 onPress={toggleTheme}
+                testID="btn-settings-theme"
               />
             }
           />
@@ -96,6 +97,7 @@ export const SettingsScreen = ({ navigation }: TabScreenProps<'Settings'>) => {
             subtitle={i18n.language.toUpperCase()}
             onPress={() => navigation.navigate('LanguageSelect')}
             rightElement={<Text variant="body">›</Text>}
+            testID="settings-item-language"
           />
           <ListItem
             title={t('settings.labTitle')}
@@ -157,6 +159,7 @@ export const SettingsScreen = ({ navigation }: TabScreenProps<'Settings'>) => {
                     AppConstant.hideLoader();
                   }, 2000);
                 }}
+                testID="btn-settings-loader"
               />
             }
           />
@@ -179,6 +182,7 @@ export const SettingsScreen = ({ navigation }: TabScreenProps<'Settings'>) => {
           title={t('settings.logout')}
           variant="danger"
           onPress={logout}
+          testID="btn-settings-logout"
         />
       </ScrollView>
     </View>

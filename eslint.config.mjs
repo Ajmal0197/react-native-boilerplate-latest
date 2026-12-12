@@ -180,7 +180,7 @@ export default [
         node: true,
       },
       'import/internal-regex':
-        '^@(api|assets|components|config|constants|features|hooks|locales|native|navigation|services|store|theme|appTypes|utils)(/|$)',
+        '^@(api|assets|components|config|constants|features|hooks|locales|native|navigation|reactotron|services|store|theme|appTypes|utils)(/|$)',
     },
   },
 

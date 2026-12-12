@@ -8,3 +8,6 @@ packages/*/lib/
 yarn.lock
 *.jsbundle
 *.bundle
+e2e/flows/
+e2e/*.xlsx
+e2e/results-*.xml

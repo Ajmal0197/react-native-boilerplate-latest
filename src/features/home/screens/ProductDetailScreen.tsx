@@ -167,7 +167,11 @@ export const ProductDetailScreen: React.FC<
               {errorMessage || t('productDetail.loadError')}
             </Text>
             <Spacer size="xs" />
-            <TouchableOpacity onPress={fetchDetail}>
+            <TouchableOpacity
+              onPress={fetchDetail}
+              accessibilityRole="button"
+              testID="btn-product-retry"
+            >
               <Text variant="label" tone="primary" weight="bold">
                 {t('productDetail.retry')}
               </Text>
@@ -181,6 +185,7 @@ export const ProductDetailScreen: React.FC<
           title={t('productDetail.back')}
           variant="secondary"
           onPress={() => navigation.goBack()}
+          testID="btn-product-back"
         />
       </ScrollView>
     </View>

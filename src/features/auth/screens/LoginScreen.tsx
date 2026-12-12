@@ -58,7 +58,7 @@ export const LoginScreen = ({ navigation }: AuthScreenProps<'Login'>) => {
 
         <Card variant="elevated" style={styles.card}>
           {errorMessage && (
-            <View style={styles.errorBanner}>
+            <View style={styles.errorBanner} testID="login-error-banner">
               <Text variant="caption" tone="error">
                 {errorMessage}
               </Text>
@@ -79,6 +79,7 @@ export const LoginScreen = ({ navigation }: AuthScreenProps<'Login'>) => {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.email?.message}
+                testID="login-input-email"
               />
             )}
           />
@@ -96,6 +97,7 @@ export const LoginScreen = ({ navigation }: AuthScreenProps<'Login'>) => {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.password?.message}
+                testID="login-input-password"
               />
             )}
           />
@@ -108,6 +110,7 @@ export const LoginScreen = ({ navigation }: AuthScreenProps<'Login'>) => {
               handleSubmit(onSubmit)();
             }}
             isLoading={isSubmitting}
+            testID="btn-login-submit"
           />
         </Card>
 
@@ -115,7 +118,11 @@ export const LoginScreen = ({ navigation }: AuthScreenProps<'Login'>) => {
 
         <View style={styles.footer}>
           <Text variant="body">{t('auth.login.noAccount')} </Text>
-          <TouchableOpacity onPress={() => navigation.navigate('Register')}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Register')}
+            accessibilityRole="button"
+            testID="btn-login-signup"
+          >
             <Text variant="body" weight="bold" tone="primary">
               {t('auth.login.signUpLink')}
             </Text>

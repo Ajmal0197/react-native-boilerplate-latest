@@ -60,7 +60,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
 
         <Card variant="elevated" style={styles.card}>
           {errorMessage && (
-            <View style={styles.errorBanner}>
+            <View style={styles.errorBanner} testID="register-error-banner">
               <Text variant="caption" tone="error">
                 {errorMessage}
               </Text>
@@ -79,6 +79,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.name?.message}
+                testID="register-input-name"
               />
             )}
           />
@@ -96,6 +97,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.email?.message}
+                testID="register-input-email"
               />
             )}
           />
@@ -113,6 +115,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.password?.message}
+                testID="register-input-password"
               />
             )}
           />
@@ -130,6 +133,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
                 onChangeText={onChange}
                 onBlur={onBlur}
                 error={errors.confirmPassword?.message}
+                testID="register-input-confirm-password"
               />
             )}
           />
@@ -142,6 +146,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
               handleSubmit(onSubmit)();
             }}
             isLoading={isSubmitting}
+            testID="btn-register-submit"
           />
         </Card>
 
@@ -149,7 +154,11 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
 
         <View style={styles.footer}>
           <Text variant="body">{t('auth.register.alreadyHaveAccount')} </Text>
-          <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Login')}
+            accessibilityRole="button"
+            testID="btn-register-signin"
+          >
             <Text variant="body" weight="bold" tone="primary">
               {t('auth.register.signInLink')}
             </Text>

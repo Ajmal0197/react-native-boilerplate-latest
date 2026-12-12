@@ -36,8 +36,10 @@ module.exports = function (api) {
           '@native': './src/native',
           '@appTypes': './src/types',
           '@config': './src/config',
+          '@reactotron': './reactotron.config',
           '@test-utils': './__tests__/test-utils',
-          'react-native-video-toolkit': './packages/react-native-video-toolkit/src',
+          'react-native-video-toolkit':
+            './packages/react-native-video-toolkit/src',
         },
       },
     ],

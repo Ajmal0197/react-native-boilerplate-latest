@@ -38,6 +38,8 @@ export const LanguageSelectScreen = ({
               style={[styles.item, isSelected && styles.itemSelected]}
               onPress={() => handleSelectLanguage(item)}
               activeOpacity={0.7}
+              accessibilityRole="button"
+              testID={`language-item-${item.code}`}
             >
               <View>
                 <Text variant="body" weight={isSelected ? 'bold' : 'regular'}>

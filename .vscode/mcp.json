@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "agent-device": {
+      "type": "stdio",
+      "command": "agent-device",
+      "args": ["mcp"]
+    },
+    "reactotron": {
+      "type": "http",
+      "url": "http://localhost:4567/mcp"
+    }
+  }
+}

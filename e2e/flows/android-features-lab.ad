@@ -1,0 +1,28 @@
+context platform=android
+open com.rn_boilerplate_latest.dev
+wait 'id="login-input-email" || label="Sign In"' 60000
+fill 'id="login-input-email"' "${APP_USER}"
+fill 'id="login-input-password"' "${APP_PASSWORD}"
+press 'id="btn-login-submit" || role="button" label="Sign In"'
+wait 'id="btn-navigate-features-lab"' 20000
+press 'id="btn-navigate-features-lab"'
+wait 'id="tab-view-container" || id="btn-trigger-stacked-sheet"' 15000
+press 'id="btn-trigger-stacked-sheet"'
+wait 'id="btn-open-stacked-sheet-2"' 10000
+press 'id="btn-open-stacked-sheet-2"'
+wait 'id="btn-dismiss-all-sheets"' 10000
+press 'id="btn-dismiss-all-sheets"'
+wait 'label="Toast & Network" || text="Toast & Network"' 10000
+press 'label="Toast & Network" || text="Toast & Network"'
+wait 'id="btn-toast-network-error"' 10000
+press 'id="btn-toast-network-error"'
+wait 'id="toast-card"' 10000
+press 'id="btn-header-back"'
+wait 'id="tab-settings" || label="Settings"' 10000
+press 'id="tab-settings" || label="Settings"'
+wait text "Settings" 10000
+scroll down --until 'id="btn-settings-logout"'
+press 'id="btn-settings-logout" || role="button" label="Log Out"'
+wait 'id="btn-login-submit" || label="Sign In"' 10000
+home
+close com.rn_boilerplate_latest.dev

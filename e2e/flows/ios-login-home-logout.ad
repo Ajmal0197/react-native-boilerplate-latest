@@ -1,0 +1,20 @@
+context platform=ios
+open com.rn_boilerplate_latest.dev
+wait 'id="login-input-email" || label="Sign In"' 60000
+wait 'id="btn-login-submit"' 5000
+fill 'id="login-input-email"' "${APP_USER}"
+fill 'id="login-input-password"' "${APP_PASSWORD}"
+keyboard enter
+press 'id="btn-login-submit" || role="button" label="Sign In"'
+wait 'id="home-input-search"' 20000
+wait 'id="photo-card-1"' 15000
+press 'id="photo-card-1"'
+wait 'id="btn-product-back" || id="btn-header-back"' 15000
+press 'id="btn-product-back" || id="btn-header-back"'
+wait 'id="tab-settings" || label="Settings"' 10000
+press 'id="tab-settings" || label="Settings"'
+wait text "Settings" 10000
+scroll down --until 'id="btn-settings-logout"'
+press 'id="btn-settings-logout" || role="button" label="Log Out"'
+wait 'id="btn-login-submit" || label="Sign In"' 10000
+close com.rn_boilerplate_latest.dev

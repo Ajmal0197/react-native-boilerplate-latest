@@ -1,6 +1,6 @@
 import type { PhotoItem } from '../types/home.types';
 import React from 'react';
-import { View } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
 import { StyleSheet } from 'react-native-unistyles';
@@ -21,43 +21,47 @@ export const PhotoCard: React.FC<PhotoCardProps> = ({ item, onPress }) => {
     `https://picsum.photos/seed/${item.id}/150`;
 
   return (
-    <Card
-      variant="elevated"
-      style={styles.card}
-      onTouchEnd={() => onPress?.(item)}
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => onPress?.(item)}
+      accessibilityRole="button"
+      accessibilityLabel={item.title}
+      testID={`photo-card-${item.id}`}
     >
-      <View style={styles.contentRow}>
-        <Animated.Image
-          source={{ uri: imageUri }}
-          style={styles.thumbnail}
-          resizeMode="cover"
-          sharedTransitionTag={`photo-image-${item.id}`}
-        />
+      <Card variant="elevated" style={styles.card}>
+        <View style={styles.contentRow}>
+          <Animated.Image
+            source={{ uri: imageUri }}
+            style={styles.thumbnail}
+            resizeMode="cover"
+            sharedTransitionTag={`photo-image-${item.id}`}
+          />
 
-        <View style={styles.textContainer}>
-          <View style={styles.badgeRow}>
-            {item.albumId != null && (
-              <View style={styles.albumBadge}>
-                <Text variant="caption" weight="bold" tone="primary">
-                  {t('home.albumBadge', { id: item.albumId })}
+          <View style={styles.textContainer}>
+            <View style={styles.badgeRow}>
+              {item.albumId != null && (
+                <View style={styles.albumBadge}>
+                  <Text variant="caption" weight="bold" tone="primary">
+                    {t('home.albumBadge', { id: item.albumId })}
+                  </Text>
+                </View>
+              )}
+              <View style={styles.idBadge}>
+                <Text variant="caption" tone="textSecondary">
+                  #{item.id}
                 </Text>
               </View>
-            )}
-            <View style={styles.idBadge}>
-              <Text variant="caption" tone="textSecondary">
-                #{item.id}
-              </Text>
             </View>
+
+            <Spacer size="xs" />
+
+            <Text variant="body" weight="medium" numberOfLines={2}>
+              {item.title}
+            </Text>
           </View>
-
-          <Spacer size="xs" />
-
-          <Text variant="body" weight="medium" numberOfLines={2}>
-            {item.title}
-          </Text>
         </View>
-      </View>
-    </Card>
+      </Card>
+    </TouchableOpacity>
   );
 };
 

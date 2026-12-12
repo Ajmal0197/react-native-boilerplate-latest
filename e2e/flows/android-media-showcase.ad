@@ -1,0 +1,24 @@
+context platform=android
+open com.rn_boilerplate_latest.dev
+wait 'id="login-input-email" || label="Sign In"' 60000
+fill 'id="login-input-email"' "${APP_USER}"
+fill 'id="login-input-password"' "${APP_PASSWORD}"
+press 'id="btn-login-submit" || role="button" label="Sign In"'
+wait 'id="btn-navigate-media-showcase"' 20000
+press 'id="btn-navigate-media-showcase"'
+wait 'id="btn-launch-netflix"' 15000
+press 'id="btn-launch-netflix"'
+wait 'id="video-surface" || id="btn-toggle-play"' 15000
+scroll down --until 'id="btn-toggle-play"'
+press 'id="btn-toggle-play"'
+press 'id="btn-back-netflix-demo"'
+wait 'id="btn-back-media-showcase"' 10000
+press 'id="btn-back-media-showcase"'
+wait 'id="tab-settings" || label="Settings"' 10000
+press 'id="tab-settings" || label="Settings"'
+wait text "Settings" 10000
+scroll down --until 'id="btn-settings-logout"'
+press 'id="btn-settings-logout" || role="button" label="Log Out"'
+wait 'id="btn-login-submit" || label="Sign In"' 10000
+home
+close com.rn_boilerplate_latest.dev

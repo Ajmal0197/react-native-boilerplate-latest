@@ -1,0 +1,16 @@
+context platform=ios
+open com.rn_boilerplate_latest.dev
+wait 'id="login-input-email" || label="Sign In"' 60000
+wait 'id="btn-login-submit"' 5000
+fill 'id="login-input-email"' ""
+fill 'id="login-input-password"' ""
+keyboard enter
+press 'id="btn-login-submit" || role="button" label="Sign In"'
+wait text "Email is required" 5000
+wait text "Password is required" 5000
+fill 'id="login-input-email"' "invalid-email"
+fill 'id="login-input-password"' "123456"
+keyboard enter
+press 'id="btn-login-submit" || role="button" label="Sign In"'
+wait text "Please enter a valid email address" 5000
+close com.rn_boilerplate_latest.dev

@@ -36,6 +36,7 @@ export const Header: React.FC<HeaderProps> = ({
               style={styles.backButton}
               accessibilityRole="button"
               accessibilityLabel={t('common.back')}
+              testID="btn-header-back"
             >
               <Text variant="label" tone="primary">
                 {`‹ ${t('common.back')}`}

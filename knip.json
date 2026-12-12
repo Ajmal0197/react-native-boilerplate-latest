@@ -3,9 +3,12 @@
   "workspaces": {
     ".": {
       "project": ["src/**/*.{ts,tsx}", "specs/**/*.{ts,tsx}"],
-      "entry": ["reactotron.config.ts"],
-      "ignoreDependencies": ["@babel/preset-env", "@babel/runtime", "babel-jest"],
-      "ignoreBinaries": ["xed", "pod", "adb", "docker-compose"]
+      "ignoreDependencies": [
+        "@babel/preset-env",
+        "@babel/runtime",
+        "babel-jest"
+      ],
+      "ignoreBinaries": ["xed", "pod", "adb", "docker-compose", "agent-device"]
     },
     "packages/react-native-video-toolkit": {
       "entry": ["src/**/*.web.ts!"],

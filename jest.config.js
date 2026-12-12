@@ -35,9 +35,12 @@ module.exports = {
     '^@appTypes$': '<rootDir>/src/types/index.ts',
     '^@config/(.*)$': '<rootDir>/src/config/$1',
     '^@config$': '<rootDir>/src/config/index.ts',
+    '^@reactotron$': '<rootDir>/reactotron.config.ts',
     '^@test-utils$': '<rootDir>/__tests__/test-utils.tsx',
-    '^react-native-video-toolkit$': '<rootDir>/packages/react-native-video-toolkit/src/index.tsx',
-    '^react-native-video-toolkit/(.*)$': '<rootDir>/packages/react-native-video-toolkit/src/$1',
+    '^react-native-video-toolkit$':
+      '<rootDir>/packages/react-native-video-toolkit/src/index.tsx',
+    '^react-native-video-toolkit/(.*)$':
+      '<rootDir>/packages/react-native-video-toolkit/src/$1',
   },
   transformIgnorePatterns: [
     'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-reanimated|react-native-worklets|react-native-unistyles|react-native-nitro-modules|nitro-core|@legendapp|react-native-mmkv|react-native-notify-kit|react-native-svg|react-native-localize|@reduxjs|redux|react-redux|immer|react-native-error-boundary|@lokal-dev/react-native-bugbubble|react-native-root-siblings|react-native-tab-view|react-native-pager-view|@swmansion/react-native-bottom-sheet|react-native-gesture-handler|react-native-toast-message|react-native-video|react-native-orientation-director)/)',

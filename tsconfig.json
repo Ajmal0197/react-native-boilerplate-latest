@@ -31,9 +31,14 @@
       "@appTypes": ["src/types/index.ts"],
       "@config/*": ["src/config/*"],
       "@config": ["src/config/index.ts"],
+      "@reactotron": ["reactotron.config.ts"],
       "@test-utils": ["__tests__/test-utils.tsx"],
-      "react-native-video-toolkit": ["packages/react-native-video-toolkit/src/index.tsx"],
-      "react-native-video-toolkit/*": ["packages/react-native-video-toolkit/src/*"]
+      "react-native-video-toolkit": [
+        "packages/react-native-video-toolkit/src/index.tsx"
+      ],
+      "react-native-video-toolkit/*": [
+        "packages/react-native-video-toolkit/src/*"
+      ]
     },
     "strict": true,
     "noUnusedLocals": true,
@@ -47,6 +52,7 @@
     "specs/**/*",
     "__tests__/**/*",
     "index.js",
+    "reactotron.config.ts",
     "packages/**/*"
   ],
   "exclude": [

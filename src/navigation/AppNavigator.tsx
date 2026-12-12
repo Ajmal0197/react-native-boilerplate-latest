@@ -52,6 +52,7 @@ export const AppNavigator = () => {
         options={{
           tabBarLabel: 'Home',
           tabBarIcon: renderHomeIcon,
+          tabBarButtonTestID: 'tab-home',
         }}
       />
       <Tab.Screen
@@ -60,6 +61,7 @@ export const AppNavigator = () => {
         options={{
           tabBarLabel: 'Alerts',
           tabBarIcon: renderBellIcon,
+          tabBarButtonTestID: 'tab-notifications',
         }}
       />
       <Tab.Screen
@@ -68,6 +70,7 @@ export const AppNavigator = () => {
         options={{
           tabBarLabel: 'Settings',
           tabBarIcon: renderSettingsIcon,
+          tabBarButtonTestID: 'tab-settings',
         }}
       />
     </Tab.Navigator>

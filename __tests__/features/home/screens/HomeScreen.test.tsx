@@ -45,13 +45,11 @@ describe('HomeScreen (Redux Connected UI)', () => {
     expect(screen.getByText(/Ergonomic Mechanical Keyboard/i)).toBeTruthy();
   });
 
-  it('navigates to ProductDetail screen with product params on item touchEnd', async () => {
+  it('navigates to ProductDetail screen with product params on item press', async () => {
     await render(<HomeScreen navigation={mockNavigation} route={mockRoute} />);
 
-    const productItem = screen.getByText(
-      /Wireless Noise-Canceling Headphones/i,
-    );
-    fireEvent(productItem, 'touchEnd');
+    const productItem = screen.getByTestId('photo-card-1');
+    fireEvent.press(productItem);
 
     expect(mockNavigation.navigate).toHaveBeenCalledWith('ProductDetail', {
       productId: '1',

@@ -1,0 +1,13 @@
+---
+description: How to test and profile this app with agent-device and Reactotron MCP
+alwaysApply: true
+---
+
+# QA rules
+
+- Test scenarios live in `e2e/RN_Boilerplate_Latest_Test_Scenarios_and_Profiling.xlsx`. Update the matching row after each test.
+- Find elements by `testID` first (`id="..."`), then `role` + `label`. Use coordinates only as a last resort.
+- Verify every screen with `wait` on a selector or text. A screenshot alone is not proof.
+- Never write passwords or tokens into `.ad` files or docs. Use `${VARIABLES}`, `--record-as`, or `--text-stdin` (and `AD_VAR_*` env vars).
+- Performance targets: React commits under 16.6ms, dropped frames under 5%, no renders from hidden screens or inactive tabs.
+- Debug builds are slower than release builds. Compare before and after on the same build (`developmentDebug` / `RN_Boilerplate_Latest_Dev`) and same device or simulator.
