@@ -27,6 +27,13 @@
       "skillPath": "skills/ios-simulator/SKILL.md",
       "source": "callstack/agent-device",
       "sourceType": "github"
+    },
+    "react-native-best-practices": {
+      "commit": "c957b4e0874ec9b907911478a0d44508e12e6787",
+      "computedHash": "23e2193a08aa5d63240e92dd2a4028d93354a92b785f5325b5442e0a6f542571",
+      "skillPath": "skills/react-native-best-practices/SKILL.md",
+      "source": "software-mansion-labs/skills",
+      "sourceType": "github"
     }
   },
   "version": 2

@@ -43,7 +43,7 @@ module.exports = {
       '<rootDir>/packages/react-native-video-toolkit/src/$1',
   },
   transformIgnorePatterns: [
-    'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-reanimated|react-native-worklets|react-native-unistyles|react-native-nitro-modules|nitro-core|@legendapp|react-native-mmkv|react-native-notify-kit|react-native-svg|react-native-localize|@reduxjs|redux|react-redux|immer|react-native-error-boundary|@lokal-dev/react-native-bugbubble|react-native-root-siblings|react-native-tab-view|react-native-pager-view|@swmansion/react-native-bottom-sheet|react-native-gesture-handler|react-native-toast-message|react-native-video|react-native-orientation-director)/)',
+    'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-reanimated|react-native-worklets|react-native-unistyles|react-native-nitro-modules|nitro-core|@legendapp|react-native-mmkv|react-native-notify-kit|react-native-svg|react-native-localize|@reduxjs|redux|react-redux|immer|react-native-error-boundary|@lokal-dev/react-native-bugbubble|react-native-tab-view|react-native-pager-view|@swmansion/react-native-bottom-sheet|react-native-gesture-handler|react-native-toast-message|react-native-video|react-native-orientation-director)/)',
   ],
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',

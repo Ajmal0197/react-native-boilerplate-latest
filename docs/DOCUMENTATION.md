@@ -53,7 +53,7 @@ A production-ready, feature-driven **React Native CLI (v0.88+)** boilerplate bui
 | **Notifications**    | [react-native-notify-kit](https://github.com/marcocrupi/react-native-notify-kit)                               | Local notifications, channels, and background triggers                     |
 | **Animations**       | [react-native-reanimated](https://docs.swmansion.com/react-native-reanimated/)                                 | Worklet-based 60/120fps UI thread animations                               |
 | **Network**          | [Axios](https://axios-http.com)                                                                                | Interceptors, Bearer token injection, automatic 401 refresh, and errors    |
-| **Global Loader**    | [react-native-root-siblings](https://github.com/magicismight/react-native-root-siblings)                       | Fullscreen overlay with reference counting, controllable from anywhere     |
+| **Global Loader**    | React Portal (`GlobalLoaderHost`)                                                                              | Fullscreen overlay with reference counting, controllable from anywhere     |
 | **Multi-Env Config** | [react-native-keys](https://github.com/numandev1/react-native-keys)                                            | Build-flavor dynamic app name, package ID, and encrypted JSI keys          |
 | **Security / Build** | R8 / ProGuard + Terser + Hermes                                                                                | Bytecode compilation, dead code stripping, and identifier mangling         |
 | **Testing**          | [Jest](https://jestjs.io) + RNTL                                                                               | 21 consolidated test suites (85 tests) covering state, hooks, UI, and APIs |
@@ -555,9 +555,9 @@ Production release builds are hardened out-of-the-box:
 
 ## 🌐 Global Loader & Network Architecture
 
-### 1. Global Loader (`react-native-root-siblings`)
+### 1. Global Loader (`GlobalLoaderHost` React portal)
 
-The loader is rendered imperatively via `react-native-root-siblings`, bypassing React Native `<Modal>` layering issues on iOS and Android.
+The loader is rendered imperatively via `GlobalLoader` backed by an external store (`useSyncExternalStore`) mounted once as `<GlobalLoaderHost />` at the root of `App.tsx`, bypassing React Native `<Modal>` layering issues on iOS and Android without extra dependencies.
 
 - **Controllable Anywhere**: Use `GlobalLoader.show('Loading...')` or `AppConstant.showLoader('Loading...')`.
 - **Reference Counted**: If two async tasks trigger the loader, the loader remains visible until both finish. Calling `hide(true)` force-resets it immediately.

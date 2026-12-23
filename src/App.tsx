@@ -10,7 +10,6 @@ import { BottomSheetProvider } from '@swmansion/react-native-bottom-sheet';
 import ErrorBoundary from 'react-native-error-boundary';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import { RootSiblingParent } from 'react-native-root-siblings';
 import {
   initialWindowMetrics,
   SafeAreaProvider,
@@ -29,6 +28,7 @@ import './theme';
 import './services/i18n';
 
 import { ErrorFallback } from '@components/organisms/ErrorFallback';
+import { GlobalLoaderHost } from '@components/organisms/GlobalLoader';
 import { toastConfig } from '@components/organisms/Toast';
 import { Config } from '@config/env';
 import { useIsDark } from '@hooks/useIsDark';
@@ -85,22 +85,18 @@ export const App = () => {
         <SafeAreaProvider initialMetrics={initialWindowMetrics}>
           <KeyboardProvider>
             <BottomSheetProvider>
-              <RootSiblingParent>
-                <Provider store={store}>
-                  <NavigationContainer
-                    linking={linking}
-                    theme={navigationTheme}
-                  >
-                    <StatusBar
-                      barStyle={isDark ? 'light-content' : 'dark-content'}
-                      animated
-                    />
-                    <RootNavigator />
-                  </NavigationContainer>
-                </Provider>
-              </RootSiblingParent>
+              <Provider store={store}>
+                <NavigationContainer linking={linking} theme={navigationTheme}>
+                  <StatusBar
+                    barStyle={isDark ? 'light-content' : 'dark-content'}
+                    animated
+                  />
+                  <RootNavigator />
+                </NavigationContainer>
+              </Provider>
               <RNToastMessage config={toastConfig} />
             </BottomSheetProvider>
+            <GlobalLoaderHost />
             {Config.APP_ENV !== 'production' && <BugBubble />}
           </KeyboardProvider>
         </SafeAreaProvider>

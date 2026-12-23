@@ -1,6 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useSyncExternalStore } from 'react';
 import { View, ActivityIndicator, BackHandler } from 'react-native';
-import RootSiblings from 'react-native-root-siblings';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 import { Spacer, Text } from '@components/atoms';
 
@@ -8,8 +7,29 @@ export interface LoadingOverlayProps {
   message?: string;
 }
 
+interface LoaderState {
+  visible: boolean;
+  message?: string;
+}
+
+let loaderState: LoaderState = { visible: false };
+const listeners = new Set<() => void>();
+
+const emitChange = () => {
+  listeners.forEach(listener => listener());
+};
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+};
+
+const getSnapshot = (): LoaderState => loaderState;
+
 /**
- * Fullscreen loading overlay rendered into RootSiblings.
+ * Fullscreen loading overlay rendered by `GlobalLoaderHost`.
  * Intercepts and blocks the hardware back button while visible.
  */
 export const LoadingOverlay: React.FC<LoadingOverlayProps> = ({ message }) => {
@@ -80,9 +100,22 @@ const styles = StyleSheet.create(theme => ({
 }));
 
 /**
+ * Mount once at the root of the app (next to overlays) to render `GlobalLoader`.
+ */
+export const GlobalLoaderHost: React.FC = () => {
+  const state = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
+
+  if (!state.visible) {
+    return null;
+  }
+
+  return <LoadingOverlay message={state.message} />;
+};
+
+/**
  * GlobalLoader
  *
- * Industry-standard imperative loader overlay powered by `react-native-root-siblings`.
+ * Imperative fullscreen loader overlay rendered via `GlobalLoaderHost`.
  * Accessible anywhere (screens, thunks, interceptors, services) without requiring
  * context passing or being nested in screen JSX.
  *
@@ -90,7 +123,6 @@ const styles = StyleSheet.create(theme => ({
  * do not dismiss the loader prematurely.
  */
 export class GlobalLoader {
-  private static sibling: RootSiblings | null = null;
   private static count: number = 0;
 
   /**
@@ -99,11 +131,11 @@ export class GlobalLoader {
    */
   static show(message?: string): void {
     this.count++;
-    if (this.sibling) {
-      this.sibling.update(<LoadingOverlay message={message} />);
+    if (loaderState.visible && loaderState.message === message) {
       return;
     }
-    this.sibling = new RootSiblings(<LoadingOverlay message={message} />);
+    loaderState = { visible: true, message };
+    emitChange();
   }
 
   /**
@@ -117,9 +149,9 @@ export class GlobalLoader {
     }
     if (force || this.count === 0) {
       this.count = 0;
-      if (this.sibling) {
-        this.sibling.destroy();
-        this.sibling = null;
+      if (loaderState.visible) {
+        loaderState = { visible: false };
+        emitChange();
       }
     }
   }
@@ -128,7 +160,7 @@ export class GlobalLoader {
    * Check if loader is currently visible.
    */
   static isVisible(): boolean {
-    return this.sibling !== null;
+    return loaderState.visible;
   }
 
   /**
@@ -136,9 +168,9 @@ export class GlobalLoader {
    */
   static reset(): void {
     this.count = 0;
-    if (this.sibling) {
-      this.sibling.destroy();
-      this.sibling = null;
+    if (loaderState.visible) {
+      loaderState = { visible: false };
+      emitChange();
     }
   }
 }

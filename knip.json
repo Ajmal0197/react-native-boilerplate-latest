@@ -6,6 +6,7 @@
       "ignoreDependencies": [
         "@babel/preset-env",
         "@babel/runtime",
+        "@react-native/community-cli-plugin",
         "babel-jest"
       ],
       "ignoreBinaries": ["xed", "pod", "adb", "docker-compose", "agent-device"]
